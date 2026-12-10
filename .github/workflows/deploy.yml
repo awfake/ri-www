@@ -1,2 +1,20 @@
-# Builds and publishes Docker image of the selected tag to the registry,
-# then, deploys it onto the selected environment.
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Directory in infra/.
+        type: string
+        default: dev
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    uses: awfake/infra/.github/workflows/deploy-app.yml@main
+    with:
+      environment: ${{ inputs.environment }}
+    secrets: inherit

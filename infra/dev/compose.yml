@@ -1,0 +1,6 @@
+services:
+  web:
+    image: ghcr.io/awfake/ri-www:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
