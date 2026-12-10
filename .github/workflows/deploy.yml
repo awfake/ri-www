@@ -1,0 +1,2 @@
+# Builds and publishes Docker image of the selected tag to the registry,
+# then, deploys it onto the selected environment.
