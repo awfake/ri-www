@@ -4,16 +4,29 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: Environment to deploy to (dev, prod, ...).
-        type: string
+        description: Environment to deploy to (dev/prod).
+        type: choice
+        options:
+          - dev
+          - prod
         default: dev
       slot:
-        description: Slot on that server.
-        type: string
-        default: ri-www
+        description: Slot on that server (dev1/dev2/dev3/dev4/staging/prod).
+        type: choice
+        options:
+          - dev1
+          - dev2
+          - dev3
+          - dev4
+          - staging
+          - prod
+        default: dev1
       compose:
-        description: Compose file to deploy, from infra/<compose>/compose.yml (dev, staging, prod, ...).
-        type: string
+        description: Compose file to deploy (dev/prod).
+        type: choice
+        options:
+          - dev
+          - prod
         default: dev
 
 permissions:
