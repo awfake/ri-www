@@ -3,4 +3,4 @@ services:
     image: ghcr.io/awfake/ri-www:${IMAGE_TAG}
     restart: unless-stopped
     ports:
-      - "${PORT}:80"
+      - "8080:80"
