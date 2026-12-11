@@ -4,17 +4,28 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: Directory in infra/.
+        description: Server to deploy to (dev, prod, ...).
+        type: string
+        default: dev
+      slot:
+        description: Slot on that server.
+        type: string
+        default: ri-www
+      compose:
+        description: Compose file to deploy, from infra/<compose>/compose.yml (dev, staging, prod, ...).
         type: string
         default: dev
 
 permissions:
   contents: read
   packages: write
+  id-token: write
 
 jobs:
   deploy:
     uses: awfake/infra/.github/workflows/deploy-app.yml@main
     with:
       environment: ${{ inputs.environment }}
+      slot: ${{ inputs.slot }}
+      compose: ${{ inputs.compose }}
     secrets: inherit
