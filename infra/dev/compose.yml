@@ -4,3 +4,6 @@ services:
     restart: unless-stopped
     ports:
       - "${PORT}:80"
+    healthcheck:
+      test: wget -qO /dev/null http://127.0.0.1/
+      interval: 5s
