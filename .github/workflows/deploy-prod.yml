@@ -1,7 +1,5 @@
 name: deploy-prod
 
-# The ri-www-prod environment takes deploys from v* tags alone, and each one waits for an approval
-# (see the slot in infra).
 on:
   release:
     types: [published]
