@@ -1,4 +1,5 @@
 name: deploy-dev
+run-name: deploy ${{ github.ref_name }} to ri-www-dev-${{ inputs.slot }} as ${{ inputs.compose }}
 
 on:
   workflow_dispatch:
