@@ -1,0 +1,27 @@
+name: deploy-dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: Slot to deploy to
+        type: choice
+        options: [dev1, dev2, dev3, dev4, staging]
+        default: dev1
+      compose:
+        description: Compose file to deploy
+        type: choice
+        options: [dev, prod]
+        default: dev
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    uses: awfake/infra/.github/workflows/deploy-app.yml@main
+    with:
+      environment: ri-www-dev-${{ inputs.slot }}
+      compose: ${{ inputs.compose }}
+    secrets: inherit
