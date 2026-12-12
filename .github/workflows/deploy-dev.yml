@@ -7,7 +7,7 @@ on:
       slot:
         description: Slot to deploy to
         type: choice
-        options: [dev1, dev2, dev3, dev4, staging]
+        options: [dev1, dev2, dev3, dev4, dev5, staging]
         default: dev1
       compose:
         description: Compose file to deploy
