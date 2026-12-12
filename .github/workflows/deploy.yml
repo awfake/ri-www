@@ -4,14 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: Environment to deploy to (dev/prod).
-        type: choice
-        options:
-          - dev
-          - prod
-        default: dev
-      slot:
-        description: Slot on that server (dev1/dev2/dev3/dev4/staging/prod).
+        description: Slot to deploy to.
         type: choice
         options:
           - dev1
@@ -38,6 +31,5 @@ jobs:
     uses: awfake/infra/.github/workflows/deploy-app.yml@main
     with:
       environment: ${{ inputs.environment }}
-      slot: ${{ inputs.slot }}
       compose: ${{ inputs.compose }}
     secrets: inherit
