@@ -1,1 +1,27 @@
-Hello from ri-www v0.3!
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ri-www</title>
+  <!-- Sends the page's errors to GlitchTip (servers/ri-monitoring in the infra repo). -->
+  <script src="https://browser.sentry-cdn.com/11.28.0/bundle.min.js"
+    integrity="sha384-OmmbY0nBQwYqgYO57W0pUc1yLQVvBfDvateznAdIyDHQoP+WZCJu5SpqgS9T6weB"
+    crossorigin="anonymous"></script>
+  <script>
+    Sentry.init({
+      dsn: "http://230a02060f45411cb02b130a76426056@glitchtip.awfake.internal/1",
+      // The same image runs in several slots, which only the domain tells apart.
+      environment: location.hostname,
+    });
+
+    function sendTestError() {
+      throw new Error("Test error from ri-www");
+    }
+  </script>
+</head>
+<body>
+  <p>Hello from ri-www v0.3!</p>
+  <!-- Not caught here, as a bug would not be: the SDK reports it on its own. -->
+  <button onclick="sendTestError()">Send a test error to GlitchTip</button>
+</body>
+</html>
