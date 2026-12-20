@@ -3,12 +3,11 @@
 <head>
   <meta charset="utf-8">
   <title>ri-www</title>
-  <!-- Sends the page's errors to GlitchTip (servers/ri-monitoring in the infra repo). -->
   <script src="/errors.js"></script>
   <script>
     Sentry.init({
       dsn: "http://230a02060f45411cb02b130a76426056@glitchtip.awfake.internal/1",
-      // The same image runs in several slots, which only the domain tells apart.
+      tunnel: "/errors",
       environment: location.hostname,
     });
 
